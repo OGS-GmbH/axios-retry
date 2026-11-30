@@ -1,5 +1,18 @@
 import type { AxiosError, AxiosResponse } from "axios";
 
+const JITTER_TYPES = {
+  /**
+   * Random Value between zero and the Current backoff delay
+   */
+  full: "full",
+  /**
+   * Half the current backoff delay plus a random value between zero and the other half.
+   */
+  equal: "equal"
+} as const;
+
+type JitterType = (typeof JITTER_TYPES)[keyof typeof JITTER_TYPES];
+
 /**
  * Lifecycle for retries
  *
@@ -49,6 +62,15 @@ type AxiosRetryEvents = {
  */
 type AxiosRetryWhenFn = (response: AxiosResponse) => boolean;
 
+const AXIOS_RETRY_BACKOFF_TYPES = {
+  /** Increases the backoff delay by a fixed amount with each retry. */
+  linear: "linear",
+  /** Doubles the backoff delay with each retry. */
+  exponential: "exponential",
+  /** Delay stays the same for each Attempt */
+  static: "static"
+} as const;
+
 /**
  * Available strategies for retrying
  *
@@ -56,7 +78,10 @@ type AxiosRetryWhenFn = (response: AxiosResponse) => boolean;
  * @author Simon Kovtyk
  * @category Types
  */
-type AxiosRetryOptionsType = "linear" | "exponential";
+type AxiosRetryBackoffType =
+  (typeof AXIOS_RETRY_BACKOFF_TYPES)[keyof typeof AXIOS_RETRY_BACKOFF_TYPES];
+
+type BackoffComputation = (attempt: number, baseDelayInMilliseconds: number) => number;
 
 /**
  * Options to configure the retry behavior
@@ -67,9 +92,9 @@ type AxiosRetryOptionsType = "linear" | "exponential";
  */
 type AxiosRetryOptions = {
   /**
-   * Check {@link AxiosRetryOptionsType}
+   * Check {@link AxiosRetryBackoffType}
    */
-  type: AxiosRetryOptionsType;
+  type: AxiosRetryBackoffType;
   /**
    * Max count of retries, that'll be made
    * @default `3`
@@ -78,6 +103,13 @@ type AxiosRetryOptions = {
    * @author Simon Kovtyk
    */
   count: number;
+  /**
+   * Strategy by which the delay gets randomized to prevent thundering-herd-problem
+   *
+   * @since 1.2.0
+   * @author Ian Wenneckers
+   */
+  jitter?: JitterType;
   /**
    * Delay between retries in relation to `type`
    * @default `3000` for linear and `1000` for exponential
@@ -95,4 +127,12 @@ type AxiosRetryOptions = {
   when: number[] | AxiosRetryWhenFn;
 } & Partial<AxiosRetryEvents>;
 
-export type { AxiosRetryEvents, AxiosRetryWhenFn, AxiosRetryOptionsType, AxiosRetryOptions };
+export type {
+  AxiosRetryEvents,
+  AxiosRetryWhenFn,
+  AxiosRetryBackoffType,
+  AxiosRetryOptions,
+  JitterType,
+  BackoffComputation
+};
+export { JITTER_TYPES, AXIOS_RETRY_BACKOFF_TYPES };
