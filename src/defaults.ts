@@ -1,4 +1,5 @@
-import type { AxiosRetryBackoffType } from "./public-api.js";
+import { AXIOS_RETRY_BACKOFF_TYPES } from "./constants.js";
+import type { AxiosRetryBackoffType } from "./types.js";
 
 /**
  * Default delay for linear retries
@@ -33,7 +34,7 @@ const AXIOS_RETRY_DEFAULT_COUNT = 3;
  * @since 1.0.0
  * @category Defaults
  */
-const AXIOS_RETRY_DEFAULT_TYPE: AxiosRetryBackoffType = "exponential";
+const AXIOS_RETRY_DEFAULT_TYPE: AxiosRetryBackoffType = AXIOS_RETRY_BACKOFF_TYPES.exponential;
 
 /**
  * Default strategy for retries
@@ -42,7 +43,8 @@ const AXIOS_RETRY_DEFAULT_TYPE: AxiosRetryBackoffType = "exponential";
  * @since 1.0.0
  * @category Defaults
  */
-const AXIOS_RETRY_DEFAULT_BACKOFF_TYPE: AxiosRetryBackoffType = "exponential";
+const AXIOS_RETRY_DEFAULT_BACKOFF_TYPE: AxiosRetryBackoffType =
+  AXIOS_RETRY_BACKOFF_TYPES.exponential;
 
 /**
  * Default `when` condition to determine if a retry should be made
