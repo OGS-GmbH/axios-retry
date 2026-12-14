@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.0](https://github.com/OGS-GmbH/axios-retry/compare/v1.1.0...v1.2.0) (2026-12-14)
+
+
+### Features
+
+* add jitter-backoff and enums ([#3](https://github.com/OGS-GmbH/axios-retry/issues/3)) ([4f8260e](https://github.com/OGS-GmbH/axios-retry/commit/4f8260ea2c9c685481851e1c135e6a477d1be5fb))
+
 ## [1.1.0](https://github.com/OGS-GmbH/axios-retry/compare/v1.0.0...v1.1.0) (2026-06-25)
 
 
