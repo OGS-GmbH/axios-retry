@@ -4,6 +4,7 @@ import type { AxiosRetryOptions } from "./types.js";
 import { getDelay } from "./utils.js";
 
 declare module "axios" {
+  // oxlint-disable-next-line consistent-type-definitions
   interface AxiosRequestConfig {
     __axiosRetryAttempts?: number;
   }
@@ -40,7 +41,7 @@ declare module "axios" {
 function axiosRetry(axios: AxiosInstance, options?: Partial<AxiosRetryOptions>): void {
   const resolvedOptions = getOptions(options);
 
-  /* oxlint-disable-next-line eslint-plugin-jsdoc(require-returns) */
+  /* oxlint-disable-next-line require-returns */
   function shouldRetry(response: AxiosResponse): boolean {
     if (typeof resolvedOptions.when === "function") return resolvedOptions.when(response);
 

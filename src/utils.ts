@@ -1,5 +1,5 @@
+import { JITTER_TYPES } from "./constants.js";
 import {
-  JITTER_TYPES,
   type AxiosRetryBackoffType,
   type AxiosRetryOptions,
   type BackoffComputation,
@@ -24,7 +24,7 @@ const BACKOFF_COMPUTATIONS: Record<AxiosRetryBackoffType, BackoffComputation> = 
   static: (_, baseDelayInMilliseconds) => baseDelayInMilliseconds
 };
 
-function getDelay(options: AxiosRetryOptions, attempt: number) {
+function getDelay(options: AxiosRetryOptions, attempt: number): number {
   const computeDelay = BACKOFF_COMPUTATIONS[options.type];
   const delay = computeDelay(attempt, options.delay);
   const jitter = options.jitter;

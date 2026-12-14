@@ -1,15 +1,5 @@
 import type { AxiosError, AxiosResponse } from "axios";
-
-const JITTER_TYPES = {
-  /**
-   * Random Value between zero and the Current backoff delay
-   */
-  full: "full",
-  /**
-   * Half the current backoff delay plus a random value between zero and the other half.
-   */
-  equal: "equal"
-} as const;
+import type { AXIOS_RETRY_BACKOFF_TYPES, JITTER_TYPES } from "./constants.js";
 
 type JitterType = (typeof JITTER_TYPES)[keyof typeof JITTER_TYPES];
 
@@ -61,15 +51,6 @@ type AxiosRetryEvents = {
  * @category Types
  */
 type AxiosRetryWhenFn = (response: AxiosResponse) => boolean;
-
-const AXIOS_RETRY_BACKOFF_TYPES = {
-  /** Increases the backoff delay by a fixed amount with each retry. */
-  linear: "linear",
-  /** Doubles the backoff delay with each retry. */
-  exponential: "exponential",
-  /** Delay stays the same for each Attempt */
-  static: "static"
-} as const;
 
 /**
  * Available strategies for retrying
@@ -135,4 +116,3 @@ export type {
   JitterType,
   BackoffComputation
 };
-export { JITTER_TYPES, AXIOS_RETRY_BACKOFF_TYPES };
