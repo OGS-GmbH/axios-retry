@@ -1,5 +1,12 @@
 # Changelog
 
+## [1.2.1](https://github.com/OGS-GmbH/axios-retry/compare/v1.2.0...v1.2.1) (2026-12-14)
+
+
+### Bug Fixes
+
+* add export to public-api and add const usage ([#7](https://github.com/OGS-GmbH/axios-retry/issues/7)) ([5db7886](https://github.com/OGS-GmbH/axios-retry/commit/5db78867b455c725fa31c39743ea0bbc50f68151))
+
 ## [1.2.0](https://github.com/OGS-GmbH/axios-retry/compare/v1.1.0...v1.2.0) (2026-12-14)
 
 
