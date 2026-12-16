@@ -1,3 +1,4 @@
+import { HttpStatusCode } from "axios";
 import { AXIOS_RETRY_BACKOFF_TYPES } from "./constants.js";
 import type { AxiosRetryBackoffType } from "./types.js";
 
@@ -54,7 +55,13 @@ const AXIOS_RETRY_DEFAULT_BACKOFF_TYPE: AxiosRetryBackoffType =
  * @since 1.0.0
  * @category Defaults
  */
-const AXIOS_RETRY_DEFAULT_WHEN: number[] = [408, 429, 502, 503, 504];
+const AXIOS_RETRY_DEFAULT_WHEN: HttpStatusCode[] = [
+  HttpStatusCode.RequestTimeout,
+  HttpStatusCode.TooManyRequests,
+  HttpStatusCode.BadGateway,
+  HttpStatusCode.ServiceUnavailable,
+  HttpStatusCode.GatewayTimeout
+];
 
 export {
   AXIOS_RETRY_DEFAULT_LINEAR_DELAY,
